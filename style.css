@@ -1,0 +1,156 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f3eb;
+  color: #28333c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  padding: 76px 20px;
+  text-align: center;
+  color: #fffaf0;
+  background-color: #233646;
+  background-image:
+    linear-gradient(rgba(18, 33, 45, 0.58), rgba(18, 33, 45, 0.58)),
+    url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  background-position: center;
+}
+
+header h1 {
+  margin: 0 0 22px;
+  font-family: 'Old Standard TT', Georgia, serif;
+  font-size: clamp(38px, 6vw, 58px);
+  font-style: italic;
+  letter-spacing: -0.04em;
+}
+
+form {
+  display: flex;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 4px 0 0 4px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+form button {
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: #3e6079;
+  color: white;
+}
+
+form button:hover {
+  background: #304c61;
+}
+
+.container {
+  width: min(500px, calc(100% - 40px));
+  margin: 28px auto;
+}
+
+.container p {
+  text-align: center;
+  color: #59626a;
+}
+
+ul.songs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.songs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #d5d3c9;
+}
+
+ul.songs li span {
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border: 1px solid #788b98;
+  border-radius: 3px;
+  background: transparent;
+  color: #3e6079;
+  font-size: 14px;
+}
+
+.btn:hover {
+  background: #e1e8eb;
+}
+
+.lyrics-panel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.btn[aria-expanded='true'] + .lyrics-panel {
+  grid-template-rows: 1fr;
+}
+
+.lyrics-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.lyrics {
+  margin: 14px 0 4px;
+  padding-left: 14px;
+  border-left: 2px solid #af8847;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@keyframes song-appear {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lyrics-panel {
+    transition: grid-template-rows 220ms ease-out;
+  }
+
+  .song-appear {
+    animation: song-appear 240ms ease-out;
+  }
+}
